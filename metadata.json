@@ -1,0 +1,6 @@
+{
+  "name": "Cadence ATS",
+  "description": "FoundIt! — AI-Powered Applicant Tracking & Resume Match Platform with intelligent skill matching, hiring pipelines, and direct messaging.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

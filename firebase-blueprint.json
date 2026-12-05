@@ -1,0 +1,346 @@
+{
+  "entities": {
+    "Job": {
+      "title": "Job",
+      "description": "A job posting created by a recruiter on Cadence ATS.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Job title."
+        },
+        "company": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Hiring company name."
+        },
+        "minExperience": {
+          "type": "number",
+          "description": "Minimum years of required experience (0 to 40)."
+        },
+        "requiredSkills": {
+          "type": "array",
+          "description": "Bounded list of up to 20 required skills."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 8000,
+          "description": "Detailed job description."
+        },
+        "interviewLink": {
+          "type": "string",
+          "maxLength": 500,
+          "pattern": "^(|https://[^\\s]+)$",
+          "description": "Optional HTTPS interview scheduling link (Google Meet, Calendly, etc.) unlocked when candidate reaches Interview stage."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "closed"],
+          "description": "Current posting status."
+        },
+        "recruiterId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the recruiter who posted the job."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the job was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the job was last updated."
+        }
+      },
+      "required": [
+        "title",
+        "company",
+        "minExperience",
+        "requiredSkills",
+        "description",
+        "interviewLink",
+        "status",
+        "recruiterId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Application": {
+      "title": "Application",
+      "description": "A candidate job application with AI-generated resume match evaluation and pipeline stage.",
+      "type": "object",
+      "properties": {
+        "jobId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Referenced job document ID."
+        },
+        "jobTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Snapshot of the job title."
+        },
+        "company": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Snapshot of the company name."
+        },
+        "interviewLink": {
+          "type": "string",
+          "maxLength": 500,
+          "pattern": "^(|https://[^\\s]+)$",
+          "description": "Snapshot of the job interview scheduling link."
+        },
+        "recruiterId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Recruiter UID copied from parent job for owner-scoped queries."
+        },
+        "applicantId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the candidate who applied."
+        },
+        "candidateName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Candidate full name."
+        },
+        "candidateEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 254,
+          "description": "Candidate email address (PII)."
+        },
+        "candidateEmailLower": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 254,
+          "description": "Lowercase normalized candidate email for lookup."
+        },
+        "resumeSource": {
+          "type": "string",
+          "enum": ["pdf", "text"],
+          "description": "Whether the resume was uploaded as PDF or pasted as text."
+        },
+        "resumeFileName": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Original filename for PDF uploads or empty string for pasted text."
+        },
+        "resumeExcerpt": {
+          "type": "string",
+          "maxLength": 4000,
+          "description": "Bounded excerpt of the extracted or pasted resume text."
+        },
+        "matchScore": {
+          "type": "integer",
+          "description": "AI match score between 0 and 100."
+        },
+        "matchedSkills": {
+          "type": "array",
+          "description": "Skills matched between resume and job description (max 25)."
+        },
+        "missingSkills": {
+          "type": "array",
+          "description": "Required skills missing from the resume (max 25)."
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1200,
+          "description": "2-sentence recruiter summary from Gemini AI."
+        },
+        "suggestedQuestions": {
+          "type": "array",
+          "description": "3 tailored technical interview questions based on skill gaps (max 5)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Applied", "Shortlisted", "Interview", "Rejected", "Hired"],
+          "description": "Current pipeline stage."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the application was submitted."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the application was last updated."
+        }
+      },
+      "required": [
+        "jobId",
+        "jobTitle",
+        "company",
+        "interviewLink",
+        "recruiterId",
+        "applicantId",
+        "candidateName",
+        "candidateEmail",
+        "candidateEmailLower",
+        "resumeSource",
+        "resumeFileName",
+        "resumeExcerpt",
+        "matchScore",
+        "matchedSkills",
+        "missingSkills",
+        "summary",
+        "suggestedQuestions",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "A direct recruiter-to-candidate message scoped to a specific application.",
+      "type": "object",
+      "properties": {
+        "applicationId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent application document ID."
+        },
+        "jobId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Associated job ID."
+        },
+        "recruiterId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Recruiter UID from parent application."
+        },
+        "applicantId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Candidate UID from parent application."
+        },
+        "senderId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the message author."
+        },
+        "senderRole": {
+          "type": "string",
+          "enum": ["recruiter", "candidate"],
+          "description": "Role of the sender in this thread."
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Display name of the sender."
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "Message text content."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the message was sent."
+        }
+      },
+      "required": [
+        "applicationId",
+        "jobId",
+        "recruiterId",
+        "applicantId",
+        "senderId",
+        "senderRole",
+        "senderName",
+        "body",
+        "createdAt"
+      ]
+    },
+    "UserState": {
+      "title": "UserState",
+      "description": "Tracks one-time sample job seeding per authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the user."
+        },
+        "seededSampleJobs": {
+          "type": "boolean",
+          "description": "Indicates whether the 2 sample jobs have been initialized."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of initialization."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": ["userId", "seededSampleJobs", "createdAt", "updatedAt"]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Server-managed administrator role records.",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "description": "Admin role marker."
+        }
+      },
+      "required": ["role"]
+    }
+  },
+  "firestore": {
+    "/jobs/{jobId}": {
+      "schema": { "$ref": "#/entities/Job" },
+      "description": "Open and closed job postings including optional interview scheduling links."
+    },
+    "/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/Application" },
+      "description": "Candidate applications with AI match evaluations and stage tracking."
+    },
+    "/applications/{applicationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Direct recruiter-to-candidate message thread linked to a specific application."
+    },
+    "/userStates/{userId}": {
+      "schema": { "$ref": "#/entities/UserState" },
+      "description": "Per-user workspace state preventing duplicate sample job seeding."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Trusted administrator lookup documents."
+    }
+  }
+}

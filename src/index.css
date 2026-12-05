@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-script: "Kaushan Script", cursive;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #f4f4f0;
+    color: #0b0b0b;
+    scroll-behavior: smooth;
+    color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #f4f4f0;
+    color: #0b0b0b;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  a[href],
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+/* Buttermax-inspired Neo-Brutalist Surfaces */
+.brutal-card {
+  background-color: #ffffff;
+  border: 1px solid #0b0b0b;
+  box-shadow: 4px 4px 0px #0b0b0b;
+}
+
+.brutal-card-hover {
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brutal-card-hover:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #0b0b0b;
+}
+
+.brutal-card-yellow {
+  background-color: #f5df19;
+  border: 1px solid #0b0b0b;
+  box-shadow: 4px 4px 0px #0b0b0b;
+}
+
+/* Compact rounded pill buttons with smooth hover invert (black fill + electric yellow text) */
+.nav-pill {
+  border: 1px solid #0b0b0b;
+  background-color: transparent;
+  color: #0b0b0b;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.nav-pill:hover,
+.nav-pill-active {
+  background-color: #0b0b0b;
+  color: #f5df19;
+}
+
+.btn-brutal-primary {
+  background-color: #0b0b0b;
+  color: #f5df19;
+  border: 1px solid #0b0b0b;
+  box-shadow: 3px 3px 0px rgba(11, 11, 11, 0.25);
+  transition: background-color 150ms ease, color 150ms ease, transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms ease;
+}
+
+.btn-brutal-primary:hover:not(:disabled) {
+  background-color: #f5df19;
+  color: #0b0b0b;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #0b0b0b;
+}
+
+.btn-brutal-primary:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px #0b0b0b;
+}
+
+.btn-brutal-yellow {
+  background-color: #f5df19;
+  color: #0b0b0b;
+  border: 1px solid #0b0b0b;
+  box-shadow: 3px 3px 0px #0b0b0b;
+  transition: background-color 150ms ease, color 150ms ease, transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms ease;
+}
+
+.btn-brutal-yellow:hover:not(:disabled) {
+  background-color: #0b0b0b;
+  color: #f5df19;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px rgba(11, 11, 11, 0.35);
+}
+
+.btn-brutal-outline {
+  background-color: #ffffff;
+  color: #0b0b0b;
+  border: 1px solid #0b0b0b;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.btn-brutal-outline:hover:not(:disabled) {
+  background-color: #0b0b0b;
+  color: #f5df19;
+}
+
+.hero-stroke-text {
+  -webkit-text-stroke: 2px #0b0b0b;
+  color: transparent;
+}
